@@ -30,8 +30,7 @@
 重写saveExceptionLog(ErrorLog log)用于保存异常快照
 重写updateExceptionLog(ErrorLog log)用于更新重试失败的快照数据
 重写List<ErrorLog> getErrorLogList();每次需要重试的流程异常数据
-`
-public class TFlowLogHandler extends BaseFlowLogHandler {
+`public class TFlowLogHandler extends BaseFlowLogHandler {
     private EnhanceLogger elog = EnhanceLogger.of(log);
     @Override
     protected void saveExceptionLog(ErrorLog log) {
@@ -48,16 +47,12 @@ public class TFlowLogHandler extends BaseFlowLogHandler {
     @Override
     public List<ErrorLog> getErrorLogList() {
         ErrorLog log = new ErrorLog();
-        String context = "{\"flowName\":\"retry-Flow\",\"t2Result\":\"i am retry\",\"t3Result\":[],\"uniqueCode\":\"uuid:123456789\",\"userID\":00000001}";
-        String commandRecord = "[\"T2\"]";
-        log.setContext(context);
-        log.setCommand_record(commandRecord);
-        ArrayList<ErrorLog> list = new ArrayList<ErrorLog>();
         list.add(log);
         return list;
     }
 }
 `
+
 
 # 2.定义上下文数据，继承BaseContext，定义流程全生命周期的数据，包含入参与流程单元的执行结果
 本例类为MyData，定义了1个流程入参字段inputParam,2个流程返回结果字段用于保存流程单元T2和T3的返回结果
