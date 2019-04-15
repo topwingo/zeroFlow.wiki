@@ -30,7 +30,7 @@
 重写saveExceptionLog(ErrorLog log)用于保存异常快照
 重写updateExceptionLog(ErrorLog log)用于更新重试失败的快照数据
 重写List<ErrorLog> getErrorLogList();每次需要重试的流程异常数据
-`@Slf4j
+`
 public class TFlowLogHandler extends BaseFlowLogHandler {
     private EnhanceLogger elog = EnhanceLogger.of(log);
     @Override
@@ -156,8 +156,7 @@ T1重写流程TFlowHandle的T1流程单元的逻辑，T4是新添加的流程单
 
 # 4.ZeroFlow的使用说明
 # 4.1执行TFlowHandle流程
- @Test
-    public void execFlowT2() throws Exception {
+`public void execFlowT2() throws Exception {
         elog.info(LogEvent.of("TestFlow-execFlow", "执行流程"));
         //定义上下文数据，构建流程入参
         MyData data = new MyData();
@@ -174,17 +173,17 @@ T1重写流程TFlowHandle的T1流程单元的逻辑，T4是新添加的流程单
                 .analyze("result", result)
         );
         
-    }
+    }`    
 
 
 # 4.2.重试T2FlowHandle的异常数据
- @Test
-    public void retry() throws Exception {
+`public void retry() throws Exception {
         elog.info(LogEvent.of("TestFlow-retry", "执行重试流程"));
             //设置需要重试的流程，流程需要用到的日志管理器
             RetryInvoke invoke = new RetryInvoke(T2FlowHandle.class, TFlowLogHandler.class);
             //执行重试
             invoke.invoke();
     }
-
+`
+    
 
